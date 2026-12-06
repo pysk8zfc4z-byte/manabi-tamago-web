@@ -3,7 +3,8 @@
  * 外部依存を増やさないため、ビルドツールのプラグインは使わない。
  * 満たすべきは「一度開けば機内モードでも起動する」の1点だけ。
  */
-const CACHE = 'manabi-tamago-v1';
+// ビルドの時に版とハッシュに書きかわる（vite.config.ts）。公開のたびに SW が入れかわり、古いファイルが掃除される
+const CACHE = 'manabi-tamago-0.4.1-d571f7ba18';
 const SHELL = [
   './',
   './index.html',
@@ -88,8 +89,11 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
+          // 404・503 などのページで、保存してある index.html を上書きしない
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
           return res;
         })
         .catch(() => caches.match(req, MATCH).then((r) => r || caches.match('./index.html', MATCH))),
