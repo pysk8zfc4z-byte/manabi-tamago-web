@@ -4,7 +4,7 @@
  * 満たすべきは「一度開けば機内モードでも起動する」の1点だけ。
  */
 // ビルドの時に版とハッシュに書きかわる（vite.config.ts）。公開のたびに SW が入れかわり、古いファイルが掃除される
-const CACHE = 'manabi-tamago-0.5.0-37ec61da0e';
+const CACHE = 'manabi-tamago-0.6.0-bf2b23039d';
 const SHELL = [
   './',
   './index.html',
